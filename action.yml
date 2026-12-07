@@ -1,5 +1,5 @@
 name: ua-domain-expiry
-description: Daily check of .ua domains: expiry from whois.ua, nameserver health, Telegram reminders.
+description: "Daily check of .ua domains: expiry from whois.ua, nameserver health, Telegram reminders."
 author: matiua
 branding:
   icon: clock
