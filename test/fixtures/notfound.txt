@@ -1,0 +1,4 @@
+% Request from 192.0.2.10
+% This is the Ukrainian Whois query server #I.
+
+No entries found for domain nosuchdomain-xyz.com.ua

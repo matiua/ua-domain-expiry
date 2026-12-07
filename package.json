@@ -1,0 +1,26 @@
+{
+  "name": "ua-domain-expiry",
+  "version": "0.1.0",
+  "description": "Know before your .ua domain or its DNS dies: expiry from whois.ua, nameserver health, Telegram reminders. CLI, library and GitHub Action.",
+  "keywords": ["ua", "domain", "whois", "expiry", "dns", "nameserver", "telegram", "monitoring", "ukraine"],
+  "license": "MIT",
+  "author": "matiua",
+  "repository": { "type": "git", "url": "git+https://github.com/matiua/ua-domain-expiry.git" },
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "ua-domain-expiry": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

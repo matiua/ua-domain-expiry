@@ -1,0 +1,45 @@
+name: ua-domain-expiry
+description: Daily check of .ua domains: expiry from whois.ua, nameserver health, Telegram reminders.
+author: matiua
+branding:
+  icon: clock
+  color: blue
+inputs:
+  domains:
+    description: Domains to check, separated by spaces or commas.
+    required: true
+  days:
+    description: Reminder days before expiry. Expired domains remind every day.
+    default: "30,14,3,1,0"
+  lang:
+    description: Message language, uk or en.
+    default: uk
+  telegram-token:
+    description: Bot token from @BotFather. Pass it from a secret. Without it nothing is sent.
+    default: ""
+  telegram-chat-id:
+    description: Chat to send reminders to.
+    default: ""
+  fail-on-problem:
+    description: Fail the job when a domain has expired, has 3 days or less, or its DNS is down.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_DOMAINS: ${{ inputs.domains }}
+        INPUT_DAYS: ${{ inputs.days }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_FAIL: ${{ inputs.fail-on-problem }}
+        TELEGRAM_BOT_TOKEN: ${{ inputs.telegram-token }}
+        TELEGRAM_CHAT_ID: ${{ inputs.telegram-chat-id }}
+      run: |
+        set -f
+        args=(--days "$INPUT_DAYS" --lang "$INPUT_LANG")
+        if [ -n "$TELEGRAM_BOT_TOKEN" ]; then args+=(--telegram); fi
+        set +e
+        node "$GITHUB_ACTION_PATH/dist/cli.js" ${INPUT_DOMAINS//,/ } "${args[@]}"
+        code=$?
+        if [ "$code" -eq 2 ] && [ "$INPUT_FAIL" != "true" ]; then code=0; fi
+        exit "$code"
